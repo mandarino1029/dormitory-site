@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Еда | Креативное общежитие</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Стили для карточек еды с картинками (аналогично amenities.html) */
+        .food-showcase {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+        
+        .food-card-image {
+            position: relative;
+            height: 400px;
+            border-radius: 40px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: 0.4s;
+            border: 2px solid transparent;
+        }
+        
+        .food-card-image:hover {
+            transform: scale(1.03);
+            border-color: #ff6ec4;
+            box-shadow: 0 0 30px rgba(255, 110, 196, 0.5);
+        }
+
+        .food-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.6s;
+        }
+        
+        .food-card-image:hover img {
+            transform: scale(1.1);
+        }
+        
+        .food-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(15, 12, 41, 0.95));
+            color: white;
+            padding: 2rem;
+            transform: translateY(100%);
+            transition: 0.4s;
+        }
+        
+        .food-card-image:hover .food-overlay {
+            transform: translateY(0);
+        }
+
+        .food-overlay h3 {
+            font-size: 1.8rem;
+            color: #ff6ec4;
+            margin-bottom: 0.5rem;
+        }
+        
+        .food-overlay p {
+            font-size: 0.95rem;
+            line-height: 1.4;
+            margin: 0;
+        }
+        
+        .food-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #ff6ec4;
+            color: #0f0c29;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 900;
+            z-index: 2;
+        }
+
+         @media (max-width: 900px) {
+            .food-showcase {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .food-showcase {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="secondary-page">
+    <header class="site-header">
+        <div class="logo">🏠 Общага 2.0</div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="rooms.html">Комнаты</a></li>
+                <li><a href="amenities.html">Удобства</a></li>
+                <li><a href="food.html">Еда</a></li>
+                <li><a href="events.html">Ивенты</a></li>
+                <li><a href="sports.html">Спорт</a></li>
+                <li><a href="library.html">Библиотека</a></li>
+                <li><a href="laundry.html">Прачечная</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="content" style="height: 3100px;">
+        <h1 class="page-title">🍕 Гастро-пространство</h1>
+        
+        <div class="schedule-block">
+            <h2>Кухня работает 24/7</h2>
+            <div class="kitchen-timer">Всегда открыто 🔓</div>
+            <p style="margin-top: 2rem; font-size: 1.3rem;">6 холодильников, 4 микроволновки, 2 посудомойки</p>
+        </div>
+        
+        <!-- Секция 1: Карточки блюд с картинками (как на sports.html) -->
+        <div class="food-showcase">
+            <div class="food-card-image">
+                <div class="food-badge">Бесплатно</div>
+                <img src="https://kotofoto.ru/product_img/3598/657950/657950_kitfort-7413_7.jpg" alt="Кофе">
+                <div class="food-overlay">
+                    <h3>☕ Кофейная станция</h3>
+                    <p>Зерновой кофе, капучинатор, сиропы (карамель, ваниль, лесной орех). Бесплатно для резидентов 24/7.</p>
+                </div>
+            </div>
+            
+            <div class="food-card-image">
+                <div class="food-badge">ЗОЖ</div>
+                <img src="https://sbbusiness.ru/upload/resize_cache/iblock/8d1/540_345_2/8d10768e6d65a221483519d4f85311fd.png" alt="Смузи">
+                <div class="food-overlay">
+                    <h3>🥗 Смузи-бар</h3>
+                    <p>Фреши, боулы, смузи с протеином. Банан, клубника, манго, шпинат. Всегда свежие фрукты.</p>
+                </div>
+            </div>
+
+            <div class="food-card-image">
+                <div class="food-badge">Среда 19:00</div>
+                <img src="https://avatars.mds.yandex.net/i?id=6ead487356dadfc3b8f68503bb88aba6_l-5222331-images-thumbs&n=13" alt="Пицца">
+                <div class="food-overlay">
+                    <h3>🍕 Пицца-пати</h3>
+                    <p>Каждую среду печем пиццу вместе. Тесто, соусы, топпинги - все включено. Начало в 19:00.</p>
+                </div>
+            </div>
+            
+            <div class="food-card-image">
+                <div class="food-badge">Круглосуточно</div>
+                <img src="https://i.pinimg.com/originals/58/cd/fa/58cdfacfa8b1955382423eb73994a722.jpg?nii=t" alt="Фрукты">
+                <div class="food-overlay">
+                    <h3>🍎 Фруктовый уголок</h3>
+                    <p>Круглосуточный доступ к сезонным фруктам, орехам и сухофруктам. Обновляется каждый день.</p>
+                </div>
+            </div>
+
+            <div class="food-card-image">
+                <div class="food-badge">Завтрак</div>
+                <img src="https://avatars.mds.yandex.net/i?id=19d384278c999b330406cc6da13dfa83_l-4933142-images-thumbs&n=13" alt="Завтрак">
+                <div class="food-overlay">
+                    <h3>🍳 Завтрак 24/7</h3>
+                    <p>Тостер, яйца вареные, 5 видов хлопьев, молоко, йогурты, масло. Все для идеального начала дня.</p>
+                </div>
+            </div>
+            
+            <div class="food-card-image">
+                <div class="food-badge">Веган</div>
+                <img src="https://i.pinimg.com/736x/de/b0/78/deb07853d83ec387cc086e105b7921c7.jpg" alt="Веган еда">
+                <div class="food-overlay">
+                    <h3>🌱 Vegan corner</h3>
+                    <p>Растительное молоко, тофу, сейтан, веганские десерты. Отдельный холодильник с полезными продуктами.</p>
+                </div>
+            </div>
+
+            <div class="food-card-image">
+                <div class="food-badge">Азия</div>
+                <img src="https://avatars.mds.yandex.net/get-altay/9753788/2a0000018a4aab5693e1f3f7c7da070dc570/XXL_height" alt="Азиатская еда">
+                <div class="food-overlay">
+                    <h3>🍜 Азиатская лапша</h3>
+                    <p>Рис, лапша удон, соевый соус, кимчи, васаби, имбирь. Путешествие в Азию не выходя из общаги.</p>
+                </div>
+            </div>
+            
+            <div class="food-card-image">
+                <div class="food-badge">Сладкое</div>
+                <img src="https://www.koolinar.ru/all_image/article/4/4391/article-304135e2-a959-4e02-b311-a373f1343ae4_large.jpg" alt="Десерты">
+                <div class="food-overlay">
+                    <h3>🧁 Десертная</h3>
+                    <p>Пирожные, печенье, мороженое, торты на заказ. Обновляем каждую пятницу. Сладкая жизнь начинается здесь!</p>
+                </div>
+            </div>
+
+            <div class="food-card-image">
+                <div class="food-badge">250₽</div>
+                <img src="https://avatars.mds.yandex.net/i?id=95d93b194cb2e75600a24e1e9ada767e816124c6-4571539-images-thumbs&n=13" alt="Бургер">
+                <div class="food-overlay">
+                    <h3>🍔 Бургерная</h3>
+                    <p>Домашние бургеры с говядиной, курицей или нутовыми котлетами. С картошкой фри и соусом.</p>
+                </div>
+            </div>
+        </div>
+        
+        <section class="info-block">
+            <h2>Правила кухни</h2>
+            <ul style="font-size: 1.3rem; list-style: none;">
+                <li>✅ Помой за собой - святое правило</li>
+                <li>✅ Подписывай еду в холодильнике</li>
+                <li>✅ Не оставляй грязную посуду в раковине</li>
+                <li>✅ Угощай соседа - карма плюс</li>
+            </ul>
+        </section>
+
+        <!-- Секция 3: Расписание питания -->
+        <section class="accent-section">
+            <h2>Режим работы кухни</h2>
+            <table class="styled-table">
+                <thead><tr><th>Прием пищи</th><th>Время</th><th>Что предлагаем</th><th>Цена</th></tr></thead>
+                <tbody>
+                    <tr><td>Завтрак</td><td>7:00 - 10:00</td><td>Каши, яичница, хлопья, кофе</td><td>Бесплатно</td></tr>
+                    <tr><td>Обед</td><td>12:00 - 15:00</td><td>Первое, второе, компот, салат</td><td>150₽</td></tr>
+                    <tr><td>Полдник</td><td>16:00 - 17:30</td><td>Выпечка, чай, фрукты</td><td>Бесплатно</td></tr>
+                    <tr><td>Ужин</td><td>18:00 - 21:00</td><td>Горячее, гарнир, салат, напиток</td><td>150₽</td></tr>
+                    <tr><td>Ночной перекус</td><td>22:00 - 02:00</td><td>Сэндвичи, печенье, чай, кофе</td><td>50-100₽</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>🏠 Общага 2.0</h3>
+                <p>Твое пространство для жизни, учебы и тусовок. Мы создали место, где хочется жить и развиваться.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link">📱</a>
+                    <a href="#" class="social-link">💬</a>
+                    <a href="#" class="social-link">📷</a>
+                    <a href="#" class="social-link">🎵</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Навигация</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="rooms.html">Комнаты</a></li>
+                    <li><a href="amenities.html">Удобства</a></li>
+                    <li><a href="food.html">Еда</a></li>
+                    <li><a href="events.html">Ивенты</a></li>
+                    <li><a href="sports.html">Спорт</a></li>
+                    <li><a href="library.html">Библиотека</a></li>
+                    <li><a href="laundry.html">Прачечная</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <ul class="footer-contact">
+                    <li>📍 ул. Студенческая, 42</li>
+                    <li>📞 +7 (000) 000-00-00</li>
+                    <li>✉️ hello@dorm2.ru</li>
+                    <li>🕒 Ресепшен 24/7</li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Подписка</h4>
+                <p>Будь в курсе всех ивентов и новостей!</p>
+                <form class="subscribe-form">
+                    <input type="email" placeholder="Твой email" class="subscribe-input">
+                    <button type="submit" class="subscribe-btn">🚀</button>
+                </form>
+                <div class="footer-badges">
+                    <span class="badge">#лучшееобщежитие</span>
+                    <span class="badge">#студенты</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Общага 2.0 | Сделано с ❤️ для студентов</p>
+            <p class="footer-quote">"Дом там, где твои друзья"</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

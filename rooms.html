@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Комнаты | Креативное общежитие</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Стили для карточек с изображениями (как в sports.html) */
+        .room-showcase {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+        
+        .room-card {
+            position: relative;
+            height: 400px;
+            border-radius: 40px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .room-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.6s;
+        }
+
+        .room-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        .room-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, #0f0c29);
+            color: white;
+            padding: 2rem;
+            transform: translateY(100%);
+            transition: 0.4s;
+        }
+        
+        .room-card:hover .room-overlay {
+            transform: translateY(0);
+        }
+
+        .room-overlay h3 {
+            font-size: 2rem;
+            color: #ff6ec4;
+            margin-bottom: 0.5rem;
+        }
+        
+        .room-price {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #ff6ec4;
+            color: #0f0c29;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 900;
+            z-index: 2;
+        }
+        
+        @media (max-width: 900px) {
+            .room-showcase { grid-template-columns: repeat(2, 1fr); }
+        }
+        
+        @media (max-width: 600px) {
+            .room-showcase { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="secondary-page">
+    <header class="site-header">
+        <div class="logo">🏠 Общага 2.0</div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="rooms.html">Комнаты</a></li>
+                <li><a href="amenities.html">Удобства</a></li>
+                <li><a href="food.html">Еда</a></li>
+                <li><a href="events.html">Ивенты</a></li>
+                <li><a href="sports.html">Спорт</a></li>
+                <li><a href="library.html">Библиотека</a></li>
+                <li><a href="laundry.html">Прачечная</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="content" style="height: 3000px;">
+        <h1 class="page-title">🚪 Наши комнаты</h1>
+        
+        <!-- Секция 1: Основные типы комнат (12 карточек) -->
+        <div class="room-showcase">
+            <div class="room-card">
+                <div class="room-price">35 000 ₽</div>
+                <img src="https://i.pinimg.com/474x/77/80/5e/77805e30068493bdb2245f7fd39fbefe.jpg?nii=t" alt="Киберпанк">
+                <div class="room-overlay">
+                    <h3>Люкс "Киберпанк"</h3>
+                    <p>Неоновые огни, эргономичное кресло и огромный монитор. Для тех, кто кодит по ночам.</p>
+                    <p><strong>Площадь:</strong> 25м² | <strong>Мест:</strong> 1</p>
+                </div>
+            </div>
+            
+            <div class="room-card">
+                <div class="room-price">40 000 ₽</div>
+                <img src="https://i.pinimg.com/736x/2b/78/76/2b787694b3b0a41c547f99bcd40582b8.jpg" alt="Минимализм">
+                <div class="room-overlay">
+                    <h3>Лофт "Минимализм"</h3>
+                    <p>Много воздуха, света и пространства. Белые стены и деревянный пол.</p>
+                    <p><strong>Площадь:</strong> 30м² | <strong>Мест:</strong> 1</p>
+                </div>
+            </div>
+
+            <div class="room-card">
+                <div class="room-price">25 000 ₽</div>
+                <img src="https://i.pinimg.com/736x/cd/15/fc/cd15fc6c363546ad23fab8f802865a29.jpg" alt="Gaming">
+                <div class="room-overlay">
+                    <h3>Двухместная "Gaming"</h3>
+                    <p>Две мощные станции, звукоизоляция и RGB подсветка по периметру.</p>
+                    <p><strong>Площадь:</strong> 28м² | <strong>Мест:</strong> 2</p>
+                </div>
+            </div>
+            
+            <div class="room-card">
+                <div class="room-price">15 000 ₽</div>
+                <img src="https://ir.ozone.ru/s3/multimedia-k/6708221480.jpg" alt="Уют">
+                <div class="room-overlay">
+                    <h3>Эконом "Уют"</h3>
+                    <p>Всё необходимое для жизни: кровать, стол, шкаф. Теплая ламповая атмосфера.</p>
+                    <p><strong>Площадь:</strong> 18м² | <strong>Мест:</strong> 2</p>
+                </div>
+            </div>
+
+            <div class="room-card">
+                <div class="room-price">18 000 ₽</div>
+                <img src="https://i.pinimg.com/736x/ea/61/9d/ea619d85b8812406335a02886a9bc57e.jpg" alt="Сьют для двоих">
+                <div class="room-overlay">
+                    <h3>Сьют "Для двоих"</h3>
+                    <p>Большая кровать, отдельный санузел и панорамные окна на парк.</p>
+                    <p><strong>Площадь:</strong> 35м² | <strong>Мест:</strong> 2</p>
+                </div>
+            </div>
+            
+            <div class="room-card">
+                <div class="room-price">12 000 ₽</div>
+                <img src="https://i.pinimg.com/736x/28/4f/c6/284fc673319b4b7e9702174af3e3b0c4.jpg" alt="Творчество">
+                <div class="room-overlay">
+                    <h3>Студия "Творчество"</h3>
+                    <p>Мольберт, музыкальные инструменты и отличная акустика.</p>
+                    <p><strong>Площадь:</strong> 32м² | <strong>Мест:</strong> 1</p>
+                </div>
+            </div>
+
+            <div class="room-card">
+                <div class="room-price">45 000 ₽</div>
+                <img src="https://chenki.by/upload/iblock/0e6/sklpuy9wq25t5hn5z0cndtx5i3cutcd4.jpg" alt="Семейная">
+                <div class="room-overlay">
+                    <h3>Семейная "Комфорт"</h3>
+                    <p>Две комнаты, кухня-гостиная, большая ванна.</p>
+                    <p><strong>Площадь:</strong> 45м² | <strong>Мест:</strong> 3</p>
+                </div>
+            </div>
+            
+            <div class="room-card">
+                <div class="room-price">70 000 ₽</div>
+                <img src="https://static.tildacdn.com/tild3234-3430-4261-b136-656532626662/photo_2025-06-14_222.jpeg" alt="Президент">
+                <div class="room-overlay">
+                    <h3>Апартаменты "Президент"</h3>
+                    <p>Терраса, джакузи, умный дом, личный холодильник.</p>
+                    <p><strong>Площадь:</strong> 60м² | <strong>Мест:</strong> 2</p>
+                </div>
+            </div>
+
+            <div class="room-card">
+                <div class="room-price">30 000 ₽</div>
+                <img src="https://static.tildacdn.com/tild3439-6239-4766-a464-383937366631/Generated_Image_Nove.jpg" alt="Эко-стиль">
+                <div class="room-overlay">
+                    <h3>Эко-стиль</h3>
+                    <p>Натуральные материалы, живые растения, очиститель воздуха.</p>
+                    <p><strong>Площадь:</strong> 22м² | <strong>Мест:</strong> 1</p>
+                </div>
+            </div>
+            
+            <div class="room-card">
+                <div class="room-price">25 000 ₽</div>
+                <img src="https://mebelino-mebel.ru/upload/medialibrary/757/lwgbntsp7mxq8h9qft0csakf7z2zt5h7.png" alt="Ретро-лофт">
+                <div class="room-overlay">
+                    <h3>Ретро-лофт</h3>
+                    <p>Кирпичные стены, виниловый проигрыватель, винтажная мебель.</p>
+                    <p><strong>Площадь:</strong> 27м² | <strong>Мест:</strong> 1</p>
+                </div>
+            </div>
+
+            <div class="room-card">
+                <div class="room-price">1 000 ₽/чел</div>
+                <img src="https://i.pinimg.com/originals/0d/73/cb/0d73cb08f982d699497f43faa7d926a6.jpg" alt="Студенческая">
+                <div class="room-overlay">
+                    <h3>Студенческая "База"</h3>
+                    <p>4-местная комната с двухъярусными кроватями. Для веселой компании.</p>
+                    <p><strong>Площадь:</strong> 35м² | <strong>Мест:</strong> 4</p>
+                </div>
+            </div>
+            
+            <div class="room-card">
+                <div class="room-price">1 500 ₽/сут</div>
+                <img src="https://i.pinimg.com/736x/fe/cb/ad/fecbad95ed1114fd65666b412a032b4a.jpg" alt="Гостевая">
+                <div class="room-overlay">
+                    <h3>Комната для гостей</h3>
+                    <p>Можно снять на сутки. Всё включено: Wi-Fi, постельное белье, полотенца.</p>
+                    <p><strong>Площадь:</strong> 20м² | <strong>Мест:</strong> 2</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Секция 2: Сравнительная таблица -->
+        <section class="accent-section">
+            <h2>Сравнение комнат</h2>
+            <table class="styled-table">
+                <thead>
+                    <tr>
+                        <th>Тип</th>
+                        <th>Кровать</th>
+                        <th>Санузел</th>
+                        <th>Интернет</th>
+                        <th>Мебель</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Киберпанк</td><td>King Size</td><td>Свой</td><td>1 Гбит/с</td><td>Игровая</td></tr>
+                    <tr><td>Минимализм</td><td>Queen Size</td><td>Свой</td><td>500 Мбит/с</td><td>Дизайнерская</td></tr>
+                    <tr><td>Gaming</td><td>Две Single</td><td>Общий</td><td>1 Гбит/с</td><td>Игровая</td></tr>
+                    <tr><td>Уют</td><td>Single</td><td>Общий</td><td>200 Мбит/с</td><td>Стандартная</td></tr>
+                    <tr><td>Для двоих</td><td>King Size</td><td>Свой</td><td>500 Мбит/с</td><td>Люкс</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>🏠 Общага 2.0</h3>
+                <p>Твое пространство для жизни, учебы и тусовок. Мы создали место, где хочется жить и развиваться.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link">📱</a>
+                    <a href="#" class="social-link">💬</a>
+                    <a href="#" class="social-link">📷</a>
+                    <a href="#" class="social-link">🎵</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Навигация</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="rooms.html">Комнаты</a></li>
+                    <li><a href="amenities.html">Удобства</a></li>
+                    <li><a href="food.html">Еда</a></li>
+                    <li><a href="events.html">Ивенты</a></li>
+                    <li><a href="sports.html">Спорт</a></li>
+                    <li><a href="library.html">Библиотека</a></li>
+                    <li><a href="laundry.html">Прачечная</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <ul class="footer-contact">
+                    <li>📍 ул. Студенческая, 42</li>
+                    <li>📞 +7 (000) 000-00-00</li>
+                    <li>✉️ hello@dorm2.ru</li>
+                    <li>🕒 Ресепшен 24/7</li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Подписка</h4>
+                <p>Будь в курсе всех ивентов и новостей!</p>
+                <form class="subscribe-form">
+                    <input type="email" placeholder="Твой email" class="subscribe-input">
+                    <button type="submit" class="subscribe-btn">🚀</button>
+                </form>
+                <div class="footer-badges">
+                    <span class="badge">#лучшееобщежитие</span>
+                    <span class="badge">#студенты</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Общага 2.0 | Сделано с ❤️ для студентов</p>
+            <p class="footer-quote">"Дом там, где твои друзья"</p>
+        </div>
+    </footer>
+
+    <a href="#" class="back-to-top" id="backToTop">↑</a>
+    <script src="script.js"></script>
+</body>
+</html>

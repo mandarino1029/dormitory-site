@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ивенты | Креативное общежитие</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 4rem auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(180deg, #ff6ec4, #7873f5);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 10px;
+        }
+        
+        .event-container {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .event-container::after {
+            content: '✨';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            right: -12px;
+            background: #ff6ec4;
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            box-shadow: 0 0 30px #ff6ec4;
+        }
+        
+        .left {
+            left: 0;
+        }
+        
+        .right {
+            left: 50%;
+        }
+        
+        .right::after {
+            left: -12px;
+        }
+        
+        .event-content {
+            padding: 20px 30px;
+            background: rgba(15, 12, 41, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            border: 2px solid #7873f5;
+            transition: 0.4s;
+        }
+        
+        .event-content:hover {
+            transform: scale(1.05);
+            border-color: #ff6ec4;
+        }
+        
+        .event-date {
+            color: #ff6ec4;
+            font-weight: 900;
+            font-size: 1.5rem;
+        }
+        
+        @media screen and (max-width: 600px) {
+            .timeline::after { left: 31px; }
+            .event-container { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .event-container::after { left: 18px; }
+            .right { left: 0; }
+        }
+    </style>
+</head>
+<body class="secondary-page">
+    <header class="site-header">
+        <div class="logo">🏠 Общага 2.0</div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="rooms.html">Комнаты</a></li>
+                <li><a href="amenities.html">Удобства</a></li>
+                <li><a href="food.html">Еда</a></li>
+                <li><a href="events.html">Ивенты</a></li>
+                <li><a href="sports.html">Спорт</a></li>
+                <li><a href="library.html">Библиотека</a></li>
+                <li><a href="laundry.html">Прачечная</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="content" style="height: 2900px;">
+        <h1 class="page-title">📅 Календарь событий</h1>
+        
+        <div class="timeline">
+            <div class="event-container left">
+                <div class="event-content">
+                    <div class="event-date">Каждый понедельник, 20:00</div>
+                    <h3>🎮 Турнир по CS2</h3>
+                    <p>Собираемся в игровой зоне. Приз - пицца и энергетик.</p>
+                </div>
+            </div>
+            
+            <div class="event-container right">
+                <div class="event-content">
+                    <div class="event-date">Вторник, 19:30</div>
+                    <h3>🎸 Квартирник</h3>
+                    <p>Бери гитару или просто приходи слушать. Уютная атмосфера, чай, печеньки.</p>
+                </div>
+            </div>
+            
+            <div class="event-container left">
+                <div class="event-content">
+                    <div class="event-date">Среда, 18:00</div>
+                    <h3>🤖 Лекция по нейросетям</h3>
+                    <p>Как использовать AI в учебе и работе. Практикум с Midjourney.</p>
+                </div>
+            </div>
+            
+            <div class="event-container right">
+                <div class="event-content">
+                    <div class="event-date">Четверг, 9:00</div>
+                    <h3>🧘 Йога на крыше</h3>
+                    <p>Встречаем рассвет. Коврики предоставляем, хорошее настроение - с собой.</p>
+                </div>
+            </div>
+            
+            <div class="event-container left">
+                <div class="event-content">
+                    <div class="event-date">Пятница, 21:00</div>
+                    <h3>📺 Киноночь</h3>
+                    <p>Голосуем за фильм в чате. Попкорн и пледы включены.</p>
+                </div>
+            </div>
+            
+            <div class="event-container right">
+                <div class="event-content">
+                    <div class="event-date">Суббота, 15:00</div>
+                    <h3>🎨 Арт-вечеринка</h3>
+                    <p>Рисуем, лепим, творим. Краски, глина, винил - всё есть.</p>
+                </div>
+            </div>
+            
+            <div class="event-container left">
+                <div class="event-content">
+                    <div class="event-date">Воскресенье, 12:00</div>
+                    <h3>🧩 Настольные игры</h3>
+                    <p>Имаджинариум, Уно, Монополия, Колонизаторы. Ждем всех!</p>
+                </div>
+            </div>
+
+            <div class="event-container right">
+                <div class="event-content">
+                    <div class="event-date">Среда, 20:00</div>
+                    <h3>🎤 Открытый микрофон</h3>
+                    <p>Стендап, стихи, музыка. Любой может выступить.</p>
+                </div>
+            </div>
+
+            <div class="event-container left">
+                <div class="event-content">
+                    <div class="event-date">Четверг, 18:00</div>
+                    <h3>💃 Танцевальный баттл</h3>
+                    <p>Hip-hop, breaking, k-pop. Призы от спонсоров.</p>
+                </div>
+            </div>
+
+            <div class="event-container right">
+                <div class="event-content">
+                    <div class="event-date">Пятница, 14:00</div>
+                    <h3>🍳 Кулинарный мастер-класс</h3>
+                    <p>Учимся готовить пасту карбонару. Все ингредиенты предоставляем.</p>
+                </div>
+            </div>
+
+            <div class="event-container left">
+                <div class="event-content">
+                    <div class="event-date">Суббота, 16:00</div>
+                    <h3>📖 Литературный клуб</h3>
+                    <p>Обсуждаем книгу месяца. Читаем "Мастер и Маргарита".</p>
+                </div>
+            </div>
+
+            <div class="event-container right">
+                <div class="event-content">
+                    <div class="event-date">Воскресенье, 20:00</div>
+                    <h3>🎬 Косплей-вечеринка</h3>
+                    <p>Тема: аниме и видеоигры. Лучший костюм получит приз.</p>
+                </div>
+            </div>
+        </div>
+        
+        <section class="stats" style="margin: 6rem 0;">
+            <div class="stat-item">🎪 <span>150+</span> Ивентов в год</div>
+            <div class="stat-item">👥 <span>1000+</span> Участников</div>
+            <div class="stat-item">🏆 <span>50+</span> Турниров</div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>🏠 Общага 2.0</h3>
+                <p>Твое пространство для жизни, учебы и тусовок. Мы создали место, где хочется жить и развиваться.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link">📱</a>
+                    <a href="#" class="social-link">💬</a>
+                    <a href="#" class="social-link">📷</a>
+                    <a href="#" class="social-link">🎵</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Навигация</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="rooms.html">Комнаты</a></li>
+                    <li><a href="amenities.html">Удобства</a></li>
+                    <li><a href="food.html">Еда</a></li>
+                    <li><a href="events.html">Ивенты</a></li>
+                    <li><a href="sports.html">Спорт</a></li>
+                    <li><a href="library.html">Библиотека</a></li>
+                    <li><a href="laundry.html">Прачечная</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <ul class="footer-contact">
+                    <li>📍 ул. Студенческая, 42</li>
+                    <li>📞 +7 (000) 000-00-00</li>
+                    <li>✉️ hello@dorm2.ru</li>
+                    <li>🕒 Ресепшен 24/7</li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Подписка</h4>
+                <p>Будь в курсе всех ивентов и новостей!</p>
+                <form class="subscribe-form">
+                    <input type="email" placeholder="Твой email" class="subscribe-input">
+                    <button type="submit" class="subscribe-btn">🚀</button>
+                </form>
+                <div class="footer-badges">
+                    <span class="badge">#лучшееобщежитие</span>
+                    <span class="badge">#студенты</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Общага 2.0 | Сделано с ❤️ для студентов</p>
+            <p class="footer-quote">"Дом там, где твои друзья"</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

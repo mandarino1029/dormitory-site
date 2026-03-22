@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты | Креативное общежитие</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin: 4rem 0;
+        }
+        
+        .contact-card {
+            background: rgba(15, 12, 41, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            padding: 2.5rem;
+            border: 2px solid #7873f5;
+            transition: 0.4s;
+        }
+        
+        .contact-card:hover {
+            border-color: #ff6ec4;
+            transform: translateY(-10px);
+        }
+        
+        .contact-card h3 {
+            font-size: 2rem;
+            color: #ff6ec4;
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            font-size: 1.3rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .social-icon {
+            width: 60px;
+            height: 60px;
+            background: #1a1a3a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            transition: 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .social-icon:hover {
+            background: #ff6ec4;
+            border-color: white;
+            transform: scale(1.2) rotate(360deg);
+        }
+        
+        .map-container {
+            grid-column: span 2;
+            height: 800px;
+            background: #1a1a3a;
+            border-radius: 50px;
+            padding: 2rem;
+            text-align: center;
+            border: 4px solid #302b63;
+        }
+        
+        @media (max-width: 700px) {
+            .contact-grid { grid-template-columns: 1fr; }
+            .map-container { grid-column: span 1; }
+        }
+        
+        .reception-hours {
+            background: linear-gradient(45deg, #ff6ec4, #7873f5);
+            padding: 0.5rem 2rem;
+            border-radius: 50px;
+            color: #0f0c29;
+            font-weight: 900;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body class="secondary-page">
+    <header class="site-header">
+        <div class="logo">🏠 Общага 2.0</div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="rooms.html">Комнаты</a></li>
+                <li><a href="amenities.html">Удобства</a></li>
+                <li><a href="food.html">Еда</a></li>
+                <li><a href="events.html">Ивенты</a></li>
+                <li><a href="sports.html">Спорт</a></li>
+                <li><a href="library.html">Библиотека</a></li>
+                <li><a href="laundry.html">Прачечная</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="content" style="height: 2500px;">
+        <h1 class="page-title">📞 Связь с нами</h1>
+        
+        <div class="contact-grid">
+            <div class="contact-card">
+                <h3>Ресепшен 24/7</h3>
+                <div class="contact-item">📍 ул. Студенческая, д. 42</div>
+                <div class="contact-item">📞 +7 (000) 000-00-00</div>
+                <div class="contact-item">✉️ hello@dorm2.ru</div>
+                <div class="contact-item">🕒 Круглосуточно</div>
+                <div class="reception-hours">Всегда на связи ✨</div>
+            </div>
+            
+            <div class="contact-card">
+                <h3>Студсовет</h3>
+                <div class="contact-item">👥 кабинет 101 (крыло А)</div>
+                <div class="contact-item">🕒 Пн-Пт 17:00 - 20:00</div>
+                <div class="contact-item">📞 внутр. 101</div>
+                <div class="contact-item">💬 @dormitory_council (TG)</div>
+                <p style="margin-top: 1rem;">Приходи с идеями! Мы открыты для предложений.</p>
+            </div>
+            
+            <div class="contact-card">
+                <h3>Комендант</h3>
+                <div class="contact-item">👩‍🔧 тетя Зина (крыло А)</div>
+                <div class="contact-item">👨‍🔧 дядя Петя (крыло Б)</div>
+                <div class="contact-item">🕒 9:00 - 21:00</div>
+                <div class="contact-item">🔧 Починят всё: от крана до розетки</div>
+            </div>
+            
+            <div class="contact-card">
+                <h3>Мы в соцсетях</h3>
+                <div class="social-links">
+                    <div class="social-icon">📱</div>
+                    <div class="social-icon">💬</div>
+                    <div class="social-icon">📷</div>
+                    <div class="social-icon">🎵</div>
+                </div>
+                <p>Подпишись, чтобы не пропустить ивенты!</p>
+                <p>🔹 Telegram: @dormitory_2_0</p>
+                <p>🔹 VK: vk.com/dorm2</p>
+            </div>
+            
+            <div class="map-container">
+                <h2>🗺️ Как добраться</h2>
+                <p style="font-size: 1.5rem; margin: 2rem 0;">От метро "Университет" 5 минут пешком</p>
+                <div class="map-placeholder">
+                <br>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2245.123456!2d37.6176!3d55.7558!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTXCsDQ1JzIwLjgiTiAzN8KwMzcnMDMuNCJF!5e0!3m2!1sru!2sru!4v1234567890" width="100%" height="500" style="border:0; border-radius: 30px;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+            </div>
+        </div>
+        
+        <section class="stats">
+            <div class="stat-item">📞 <span>24/7</span> Поддержка</div>
+            <div class="stat-item">⚡ <span>5 мин</span> Ответ в чате</div>
+            <div class="stat-item">🔧 <span>1 час</span> Ремонт</div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>🏠 Общага 2.0</h3>
+                <p>Твое пространство для жизни, учебы и тусовок. Мы создали место, где хочется жить и развиваться.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link">📱</a>
+                    <a href="#" class="social-link">💬</a>
+                    <a href="#" class="social-link">📷</a>
+                    <a href="#" class="social-link">🎵</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Навигация</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="rooms.html">Комнаты</a></li>
+                    <li><a href="amenities.html">Удобства</a></li>
+                    <li><a href="food.html">Еда</a></li>
+                    <li><a href="events.html">Ивенты</a></li>
+                    <li><a href="sports.html">Спорт</a></li>
+                    <li><a href="library.html">Библиотека</a></li>
+                    <li><a href="laundry.html">Прачечная</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <ul class="footer-contact">
+                    <li>📍 ул. Студенческая, 42</li>
+                    <li>📞 +7 (000) 000-00-00</li>
+                    <li>✉️ hello@dorm2.ru</li>
+                    <li>🕒 Ресепшен 24/7</li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Подписка</h4>
+                <p>Будь в курсе всех ивентов и новостей!</p>
+                <form class="subscribe-form">
+                    <input type="email" placeholder="Твой email" class="subscribe-input">
+                    <button type="submit" class="subscribe-btn">🚀</button>
+                </form>
+                <div class="footer-badges">
+                    <span class="badge">#лучшееобщежитие</span>
+                    <span class="badge">#студенты</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Общага 2.0 | Сделано с ❤️ для студентов</p>
+            <p class="footer-quote">"Дом там, где твои друзья"</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Прачечная | Креативное общежитие</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .laundry-status {
+            background: linear-gradient(135deg, #302b63, #24243e);
+            border-radius: 50px;
+            padding: 2rem;
+            margin: 3rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        
+        .machine {
+            background: #1a1a3a;
+            border-radius: 30px;
+            padding: 2rem;
+            text-align: center;
+            min-width: 200px;
+            border: 2px solid #7873f5;
+        }
+        
+        .machine.free {
+            border-color: #00ff88;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
+        }
+        
+        .machine.busy {
+            border-color: #ff4444;
+            box-shadow: 0 0 30px rgba(255, 68, 68, 0.3);
+        }
+        
+        .timer {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #ff6ec4;
+        }
+        
+        .qr-scan {
+            background: #0f0c29;
+            border-radius: 40px;
+            padding: 3rem;
+            text-align: center;
+            margin: 4rem 0;
+            border: 4px dashed #ff6ec4;
+        }
+        
+        .price-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .price-item {
+            background: rgba(120, 115, 245, 0.2);
+            border-radius: 20px;
+            padding: 1.5rem;
+            font-size: 1.3rem;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .washing-icon {
+            animation: spin 3s linear infinite;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body class="secondary-page">
+    <header class="site-header">
+        <div class="logo">🏠 Общага 2.0</div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="rooms.html">Комнаты</a></li>
+                <li><a href="amenities.html">Удобства</a></li>
+                <li><a href="food.html">Еда</a></li>
+                <li><a href="events.html">Ивенты</a></li>
+                <li><a href="sports.html">Спорт</a></li>
+                <li><a href="library.html">Библиотека</a></li>
+                <li><a href="laundry.html">Прачечная</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="content" style="height: 2500px;">
+        <h1 class="page-title">🧺 Прачечная самообслуживания</h1>
+        
+        <div class="laundry-status">
+            <h2>Статус машин сейчас:</h2>
+            <div class="machine free">
+                <div>🟢 Стиральная 1</div>
+                <div>Свободна</div>
+            </div>
+            <div class="machine busy">
+                <div>🔴 Стиральная 2</div>
+                <div>Занята <span class="timer">23 мин</span></div>
+            </div>
+            <div class="machine free">
+                <div>🟢 Стиральная 3</div>
+                <div>Свободна</div>
+            </div>
+            <div class="machine busy">
+                <div>🔴 Сушильная 1</div>
+                <div>Занята <span class="timer">12 мин</span></div>
+            </div>
+        </div>
+        
+        <div class="qr-scan">
+            <h2>🚀 Оплата по QR-коду</h2>
+            <div style="font-size: 10rem; line-height: 1;">📱</div>
+            <p>Наведи камеру на стиралку, оплати — и стирка пошла!</p>
+            <p style="color: #ff6ec4;">Apple Pay / Google Pay / Карта</p>
+        </div>
+        
+        <div class="price-list">
+            <div class="price-item">
+                <h3>Стирка</h3>
+                <p class="timer">150₽</p>
+                <p>до 8 кг, 1 час</p>
+            </div>
+            <div class="price-item">
+                <h3>Сушка</h3>
+                <p class="timer">100₽</p>
+                <p>30 минут</p>
+            </div>
+            <div class="price-item">
+                <h3>Глажка</h3>
+                <p class="timer">Бесплатно</p>
+                <p>утюг и доска</p>
+            </div>
+        </div>
+        
+        <section class="info-block">
+            <h2>Полезные мелочи</h2>
+            <ul style="font-size: 1.3rem;">
+                <li>🧴 Порошок и кондиционер - в автомате (50₽)</li>
+                <li>🪙 Размен монет - на ресепшене</li>
+                <li>🧦 Если потерял носок - загляни в коробку "потеряшек"</li>
+                <li>✨ Отпариватель для одежды - в зоне глажки</li>
+            </ul>
+        </section>
+
+        <section class="accent-section">
+            <h2>Как пользоваться</h2>
+            <ol style="font-size: 1.2rem; margin-left: 2rem;">
+                <li>Забронируй машину в приложении</li>
+                <li>Сканируй QR-код на машине</li>
+                <li>Оплати удобным способом</li>
+                <li>Загрузи белье и выбери программу</li>
+                <li>Получи уведомление о завершении</li>
+                <li>Забери чистое белье и поделись отзывом</li>
+            </ol>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>🏠 Общага 2.0</h3>
+                <p>Твое пространство для жизни, учебы и тусовок. Мы создали место, где хочется жить и развиваться.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link">📱</a>
+                    <a href="#" class="social-link">💬</a>
+                    <a href="#" class="social-link">📷</a>
+                    <a href="#" class="social-link">🎵</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Навигация</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="rooms.html">Комнаты</a></li>
+                    <li><a href="amenities.html">Удобства</a></li>
+                    <li><a href="food.html">Еда</a></li>
+                    <li><a href="events.html">Ивенты</a></li>
+                    <li><a href="sports.html">Спорт</a></li>
+                    <li><a href="library.html">Библиотека</a></li>
+                    <li><a href="laundry.html">Прачечная</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <ul class="footer-contact">
+                    <li>📍 ул. Студенческая, 42</li>
+                    <li>📞 +7 (000) 000-00-00</li>
+                    <li>✉️ hello@dorm2.ru</li>
+                    <li>🕒 Ресепшен 24/7</li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Подписка</h4>
+                <p>Будь в курсе всех ивентов и новостей!</p>
+                <form class="subscribe-form">
+                    <input type="email" placeholder="Твой email" class="subscribe-input">
+                    <button type="submit" class="subscribe-btn">🚀</button>
+                </form>
+                <div class="footer-badges">
+                    <span class="badge">#лучшееобщежитие</span>
+                    <span class="badge">#студенты</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Общага 2.0 | Сделано с ❤️ для студентов</p>
+            <p class="footer-quote">"Дом там, где твои друзья"</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

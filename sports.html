@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Спорт | Креативное общежитие</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .sport-showcase {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+        
+        .sport-card {
+            position: relative;
+            height: 400px;
+            border-radius: 40px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .sport-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.6s;
+        }
+        
+        .sport-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        .sport-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, #0f0c29);
+            color: white;
+            padding: 2rem;
+            transform: translateY(100%);
+            transition: 0.4s;
+        }
+        
+        .sport-card:hover .sport-overlay {
+            transform: translateY(0);
+        }
+        
+        .sport-overlay h3 {
+            font-size: 2rem;
+            color: #ff6ec4;
+        }
+        
+        .schedule-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #ff6ec4;
+            color: #0f0c29;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 900;
+        }
+        
+        @media (max-width: 900px) {
+            .sport-showcase { grid-template-columns: repeat(2, 1fr); }
+        }
+        
+        @media (max-width: 600px) {
+            .sport-showcase { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="secondary-page">
+    <header class="site-header">
+        <div class="logo">🏠 Общага 2.0</div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="rooms.html">Комнаты</a></li>
+                <li><a href="amenities.html">Удобства</a></li>
+                <li><a href="food.html">Еда</a></li>
+                <li><a href="events.html">Ивенты</a></li>
+                <li><a href="sports.html">Спорт</a></li>
+                <li><a href="library.html">Библиотека</a></li>
+                <li><a href="laundry.html">Прачечная</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="content" style="height: 2400px;">
+        <h1 class="page-title">💪 Спорт и активность</h1>
+        
+        <div class="sport-showcase">
+            <div class="sport-card">
+                <div class="schedule-badge">24/7</div>
+                <img src="https://i.pinimg.com/originals/37/6c/84/376c8430945a3abd649068882557211d.jpg" alt="Тренажерный зал">
+                <div class="sport-overlay">
+                    <h3>Тренажерный зал</h3>
+                    <p>Силовые тренажеры, кардиозона, свободные веса. Есть тренер по пятницам.</p>
+                </div>
+            </div>
+            
+            <div class="sport-card">
+                <div class="schedule-badge">Пн/Ср/Пт</div>
+                <img src="https://origin.pb06e2-resources.com/ContentPB/SEO/Blog/22_18.jpg" alt="Настольный теннис">
+                <div class="sport-overlay">
+                    <h3>Настольный теннис</h3>
+                    <p>2 профессиональных стола, ракетки и мячи в прокате бесплатно.</p>
+                </div>
+            </div>
+            
+            <div class="sport-card">
+                <div class="schedule-badge">Сб 10:00</div>
+                <img src="https://russia24.pro/datas/images/news/uploaded/298191900.jpg" alt="Йога">
+                <div class="sport-overlay">
+                    <h3>Йога-студия</h3>
+                    <p>Зеркальная стена, коврики, блоки. Занятия с инструктором по выходным.</p>
+                </div>
+            </div>
+            
+            <div class="sport-card">
+                <div class="schedule-badge">Уличный</div>
+                <img src="https://avatars.mds.yandex.net/i?id=9d0f5d61c57d05779d8adebdb1b47456_l-5205517-images-thumbs&n=13" alt="Воркаут">
+                <div class="sport-overlay">
+                    <h3>Воркаут площадка</h3>
+                    <p>Турники, брусья, шведская стенка. С резиновым покрытием.</p>
+                </div>
+            </div>
+            
+            <div class="sport-card">
+                <div class="schedule-badge">Зал</div>
+                <img src="https://avatars.mds.yandex.net/i?id=6eddc51af03e94c11a838e791825c5c7_l-5248826-images-thumbs&n=13" alt="Фитнес">
+                <div class="sport-overlay">
+                    <h3>Функциональный тренинг</h3>
+                    <p>CrossFit зона: канаты, покрышки, санки, гири, медболы.</p>
+                </div>
+            </div>
+            
+            <div class="sport-card">
+                <div class="schedule-badge">Вт/Чт</div>
+                <img src="https://img.inform.kz/kazinform-photobank/media/2025-10-06/d532b6ea-ab85-4b04-a9f5-418a36bde500.jpeg" alt="Бокс">
+                <div class="sport-overlay">
+                    <h3>Боксерский зал</h3>
+                    <p>Груши, лапы, скакалки. Есть тренер по боксу (бывший профи).</p>
+                </div>
+            </div>
+        </div>
+        
+        <section class="info-block">
+            <h2>Расписание занятий</h2>
+            <table style="width: 100%; border-collapse: collapse; font-size: 1.2rem;">
+                <tr style="border-bottom: 2px solid #ff6ec4;">
+                    <th style="padding: 1rem;">День</th>
+                    <th style="padding: 1rem;">Время</th>
+                    <th style="padding: 1rem;">Занятие</th>
+                    <th style="padding: 1rem;">Тренер</th>
+                </tr>
+                <tr><td>Пн</td><td>18:00</td><td>Силовая</td><td>Анна</td></tr>
+                <tr><td>Ср</td><td>19:00</td><td>Йога</td><td>Катя</td></tr>
+                <tr><td>Пт</td><td>17:00</td><td>Бокс</td><td>Дмитрий</td></tr>
+                <tr><td>Сб</td><td>10:00</td><td>Воркаут</td><td>Саша</td></tr>
+            </table>
+        </section>
+
+        <!-- Секция 3: Статистика -->
+        <section class="counter-grid">
+            <div class="counter-box"><div class="counter-number">150+</div><div>Спортсменов</div></div>
+            <div class="counter-box"><div class="counter-number">10</div><div>Видов спорта</div></div>
+            <div class="counter-box"><div class="counter-number">8</div><div>Тренеров</div></div>
+            <div class="counter-box"><div class="counter-number">50+</div><div>Наград</div></div>
+        </section>
+
+        <!-- Секция 4: Спортивные достижения -->
+        <section class="info-block">
+            <h2>Наши достижения</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 2rem;">
+                <div style="flex: 1;"><h3>🏆 2025</h3><p>1 место в городском турнире по баскетболу</p></div>
+                <div style="flex: 1;"><h3>🥇 2024</h3><p>Чемпионы по настольному теннису</p></div>
+                <div style="flex: 1;"><h3>🥉 2023</h3><p>3 место в соревнованиях по волейболу</p></div>
+                <div style="flex: 1;"><h3>⭐ 2022</h3><p>Лучшая спортивная база среди общежитий</p></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>🏠 Общага 2.0</h3>
+                <p>Твое пространство для жизни, учебы и тусовок. Мы создали место, где хочется жить и развиваться.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link">📱</a>
+                    <a href="#" class="social-link">💬</a>
+                    <a href="#" class="social-link">📷</a>
+                    <a href="#" class="social-link">🎵</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Навигация</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="rooms.html">Комнаты</a></li>
+                    <li><a href="amenities.html">Удобства</a></li>
+                    <li><a href="food.html">Еда</a></li>
+                    <li><a href="events.html">Ивенты</a></li>
+                    <li><a href="sports.html">Спорт</a></li>
+                    <li><a href="library.html">Библиотека</a></li>
+                    <li><a href="laundry.html">Прачечная</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <ul class="footer-contact">
+                    <li>📍 ул. Студенческая, 42</li>
+                    <li>📞 +7 (000) 000-00-00</li>
+                    <li>✉️ hello@dorm2.ru</li>
+                    <li>🕒 Ресепшен 24/7</li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Подписка</h4>
+                <p>Будь в курсе всех ивентов и новостей!</p>
+                <form class="subscribe-form">
+                    <input type="email" placeholder="Твой email" class="subscribe-input">
+                    <button type="submit" class="subscribe-btn">🚀</button>
+                </form>
+                <div class="footer-badges">
+                    <span class="badge">#лучшееобщежитие</span>
+                    <span class="badge">#студенты</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Общага 2.0 | Сделано с ❤️ для студентов</p>
+            <p class="footer-quote">"Дом там, где твои друзья"</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

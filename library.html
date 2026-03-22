@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Библиотека | Креативное общежитие</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Стили для карточек книг с картинками */
+        .books-showcase {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin: 4rem 0;
+            min-height: 500px;
+        }
+        
+        .book-card-image {
+            position: relative;
+            height: 450px;
+            border-radius: 30px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: 0.4s;
+            border: 2px solid transparent;
+            background: #1a1a3a;
+            opacity: 1;
+            transform: scale(1);
+            transition: all 0.4s ease;
+        }
+        
+        .book-card-image.hidden {
+            display: none;
+        }
+        
+        .book-card-image:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #ff6ec4;
+            box-shadow: 0 0 30px rgba(255, 110, 196, 0.5);
+        }
+        
+        .book-card-image img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: 0.6s;
+        }
+        
+        .book-card-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .book-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(15, 12, 41, 0.98));
+            color: white;
+            padding: 1.5rem;
+            transform: translateY(100%);
+            transition: 0.4s;
+        }
+        
+        .book-card-image:hover .book-overlay {
+            transform: translateY(0);
+        }
+        
+        .book-overlay h3 {
+            font-size: 1.3rem;
+            color: #ff6ec4;
+            margin-bottom: 0.5rem;
+        }
+        
+        .book-overlay p {
+            font-size: 0.85rem;
+            line-height: 1.4;
+            margin: 0 0 0.5rem;
+        }
+        
+        .book-overlay .book-author {
+            font-size: 0.8rem;
+            color: #ccc;
+            font-style: italic;
+        }
+        
+        .book-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #ff6ec4;
+            color: #0f0c29;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 0.8rem;
+            z-index: 2;
+        }
+        
+        .book-info {
+            padding: 1rem;
+            background: #1a1a3a;
+        }
+        
+        .book-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .book-info p {
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+        
+        /* Стили для категорий */
+        .library-categories {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 3rem 0;
+        }
+        
+        .category-pill {
+            padding: 0.8rem 2rem;
+            background: rgba(120, 115, 245, 0.2);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 2px solid transparent;
+            font-weight: 600;
+        }
+        
+        .category-pill:hover {
+            background: rgba(255, 110, 196, 0.3);
+            transform: scale(1.05);
+        }
+        
+        .category-pill.active {
+            background: #ff6ec4;
+            color: #0f0c29;
+            border-color: white;
+            box-shadow: 0 0 20px #ff6ec4;
+        }
+        
+        /* Анимация появления книг */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .book-card-image {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        /* Счетчик книг */
+        .books-counter {
+            text-align: center;
+            margin: 2rem 0;
+            padding: 1rem;
+            background: rgba(120, 115, 245, 0.1);
+            border-radius: 50px;
+            display: inline-block;
+            width: auto;
+        }
+        
+        .counter-wrapper {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        
+        @media (max-width: 1200px) {
+            .books-showcase {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .books-showcase {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .books-showcase {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Стили для читального зала */
+        .reading-room-enhanced {
+            background: linear-gradient(135deg, rgba(120, 115, 245, 0.2), rgba(255, 110, 196, 0.2));
+            border-radius: 60px;
+            padding: 4rem;
+            margin: 6rem 0;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .reading-room-enhanced::before {
+            content: '📖';
+            position: absolute;
+            font-size: 15rem;
+            opacity: 0.05;
+            bottom: -50px;
+            right: -50px;
+            transform: rotate(-15deg);
+        }
+        
+        .amenities-list {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .amenity-item {
+            background: rgba(15, 12, 41, 0.6);
+            padding: 1rem;
+            border-radius: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        
+        @media (max-width: 900px) {
+            .amenities-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        /* Кнопка сброса фильтра */
+        .reset-btn {
+            background: rgba(255, 110, 196, 0.2);
+            border: 2px solid #ff6ec4;
+            color: #ff6ec4;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-left: 1rem;
+        }
+        
+        .reset-btn:hover {
+            background: #ff6ec4;
+            color: #0f0c29;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="secondary-page">
+    <header class="site-header">
+        <div class="logo">🏠 Общага 2.0</div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="rooms.html">Комнаты</a></li>
+                <li><a href="amenities.html">Удобства</a></li>
+                <li><a href="food.html">Еда</a></li>
+                <li><a href="events.html">Ивенты</a></li>
+                <li><a href="sports.html">Спорт</a></li>
+                <li><a href="library.html">Библиотека</a></li>
+                <li><a href="laundry.html">Прачечная</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="content" style="height: auto; min-height: 3100px;">
+        <h1 class="page-title">📚 Библиотека и коворкинг</h1>
+        
+        <!-- Категории книг с фильтрацией -->
+        <div class="library-categories" id="categoriesContainer">
+            <span class="category-pill active" data-category="all">📖 Все книги (12)</span>
+            <span class="category-pill" data-category="classic">📜 Классика (3)</span>
+            <span class="category-pill" data-category="it">💻 IT и программирование (2)</span>
+            <span class="category-pill" data-category="manga">🎌 Манга и комиксы (2)</span>
+            <span class="category-pill" data-category="science">🔬 Наука (2)</span>
+            <span class="category-pill" data-category="selfdev">🌟 Саморазвитие (1)</span>
+            <span class="category-pill" data-category="art">🎨 Искусство (1)</span>
+            <span class="category-pill" data-category="other">📚 Другое (1)</span>
+            <button class="reset-btn" id="resetFilter">🔄 Сбросить</button>
+        </div>
+        
+        <!-- Счетчик найденных книг -->
+        <div class="counter-wrapper">
+            <div class="books-counter" id="booksCounter">
+                Показано: 20 из 20 книг
+            </div>
+        </div>
+        
+        <!-- Секция 1: Книги с картинками (20 книг) -->
+        <div class="books-showcase" id="booksContainer">
+            <!-- Книга 1 - Учебник (Наука) -->
+            <div class="book-card-image" data-category="science">
+                <div class="book-badge">Бестселлер</div>
+                <img src="https://urss.ru/covers_max/319586.jpg" alt="Высшая математика">
+                <div class="book-info">
+                    <h3>Высшая математика</h3>
+                    <p>📐 Учебник | 650 стр.</p>
+                    <div class="book-author">Автор: Шамолин М.В.</div>
+                </div>
+            </div>
+            
+            <!-- Книга 3 - Манга -->
+            <div class="book-card-image" data-category="manga">
+                <div class="book-badge">Манга</div>
+                <img src="https://avatars.mds.yandex.net/get-mpic/15034155/2a00000197e57e0fb52386d441fc5b43f497/orig" alt="Наруто">
+                <div class="book-info">
+                    <h3>Наруто. Том 1</h3>
+                    <p>🎌 Манга | 200 стр.</p>
+                    <div class="book-author">Автор: Масаси Кисимото</div>
+                </div>
+            </div>
+            
+            <!-- Книга 4 - IT -->
+            <div class="book-card-image" data-category="it">
+                <div class="book-badge">IT</div>
+                <img src="https://avatars.mds.yandex.net/get-mpic/14117740/2a000001955ecf4da97dfbe53863f6858194/orig" alt="Изучаем Python">
+                <div class="book-info">
+                    <h3>Изучаем Python</h3>
+                    <p>💻 Учебник | 480 стр.</p>
+                    <div class="book-author">Автор: Марк Лутц</div>
+                </div>
+            </div>
+            
+            <!-- Книга 5 - Классика -->
+            <div class="book-card-image" data-category="classic">
+                <div class="book-badge">Фантастика</div>
+                <img src="https://basket-35.wbbasket.ru/vol7606/part760616/760616816/images/big/1.webp" alt="Дюна">
+                <div class="book-info">
+                    <h3>Дюна</h3>
+                    <p>🌌 Роман | 896 стр.</p>
+                    <div class="book-author">Автор: Фрэнк Герберт</div>
+                </div>
+            </div>
+            
+            <!-- Книга 6 - Наука -->
+            <div class="book-card-image" data-category="science">
+                <div class="book-badge">Наука</div>
+                <img src="https://ir.ozone.ru/s3/multimedia-1-x/7064715525.jpg" alt="Физика">
+                <div class="book-info">
+                    <h3>Физика. Ландау</h3>
+                    <p>⚛️ Учебник | 520 стр.</p>
+                    <div class="book-author">Автор: Ландау Л.Д.</div>
+                </div>
+            </div>
+            
+            <!-- Книга 7 - Саморазвитие -->
+            <div class="book-card-image" data-category="selfdev">
+                <div class="book-badge">Саморазвитие</div>
+                <img src="https://basket-32.wbbasket.ru/vol6590/part659029/659029192/images/big/1.webp" alt="Atomic Habits">
+                <div class="book-info">
+                    <h3>Atomic Habits</h3>
+                    <p>🌟 Саморазвитие | 320 стр.</p>
+                    <div class="book-author">Автор: Джеймс Клир</div>
+                </div>
+            </div>
+            
+            <!-- Книга 8 - Манга -->
+            <div class="book-card-image" data-category="manga">
+                <div class="book-badge">Комикс</div>
+                <img src="https://content.img-gorod.ru/pim/products/images/51/1e/018f5cfe-2e75-7f8d-b581-9c8d8e50511e.jpg" alt="Бэтмен">
+                <div class="book-info">
+                    <h3>Бэтмен. Год первый</h3>
+                    <p>🦇 Комикс | 128 стр.</p>
+                    <div class="book-author">Автор: Фрэнк Миллер</div>
+                </div>
+            </div>
+            
+            <!-- Книга 9 - Классика -->
+            <div class="book-card-image" data-category="classic">
+                <div class="book-badge">Классика</div>
+                <img src="https://imo02.my-shop.ru/products455/4546905/ph_001.jpg/500-0" alt="Мастер и Маргарита">
+                <div class="book-info">
+                    <h3>Мастер и Маргарита</h3>
+                    <p>📖 Роман | 480 стр.</p>
+                    <div class="book-author">Автор: Михаил Булгаков</div>
+                </div>
+            </div>
+            
+            <!-- Книга 10 - Классика -->
+            <div class="book-card-image" data-category="classic">
+                <div class="book-badge">Классика</div>
+                <img src="https://avatars.mds.yandex.net/get-mpic/5426148/img_id3824017904095478322.jpeg/orig" alt="Преступление и наказание">
+                <div class="book-info">
+                    <h3>Преступление и наказание</h3>
+                    <p>📖 Роман | 672 стр.</p>
+                    <div class="book-author">Автор: Федор Достоевский</div>
+                </div>
+            </div>
+            
+            <!-- Книга 11 - Другое -->
+            <div class="book-card-image" data-category="other">
+                <div class="book-badge">Экономика</div>
+                <img src="https://basket-01.wbbasket.ru/vol105/part10591/10591279/images/big/1.webp" alt="Экономика">
+                <div class="book-info">
+                    <h3>Экономика для чайников</h3>
+                    <p>📊 Учебник | 400 стр.</p>
+                    <div class="book-author">Автор: Шон Флинн</div>
+                </div>
+            </div>
+            
+            <!-- Книга 12 - Искусство -->
+            <div class="book-card-image" data-category="art">
+                <div class="book-badge">Искусство</div>
+                <img src="https://basket-27.wbbasket.ru/vol4938/part493896/493896171/images/big/1.webp" alt="История искусств">
+                <div class="book-info">
+                    <h3>История искусств</h3>
+                    <p>🎨 Альбом | 688 стр.</p>
+                    <div class="book-author">Автор: Эрнст Гомбрих</div>
+                </div>
+            </div>
+            
+            <!-- Книга 15 - IT -->
+            <div class="book-card-image" data-category="it">
+                <div class="book-badge">Программирование</div>
+                <img src="https://skillbox.ru/upload/setka_images/09052126012023_26df41bdfacbababd13ce5a2ed7e751b3c19643a.png" alt="Clean Code">
+                <div class="book-info">
+                    <h3>Clean Code</h3>
+                    <p>💻 IT-литература | 464 стр.</p>
+                    <div class="book-author">Автор: Роберт Мартин</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Секция 2: Читальный зал (улучшенный) -->
+        <div class="reading-room-enhanced">
+            <h2>📖 Тихая комната</h2>
+            <p>Полная звукоизоляция, удобные кресла-мешки, приглушенный свет. Идеально для подготовки к экзаменам и чтения.</p>
+            <div class="amenities-list">
+                <div class="amenity-item">🔇 Шумоподавление</div>
+                <div class="amenity-item">💡 Регулировка света</div>
+                <div class="amenity-item">🔌 Розетки у каждого кресла</div>
+                <div class="amenity-item">☕ Кофе бесплатно</div>
+                <div class="amenity-item">📱 Wi-Fi 1 Гбит/с</div>
+                <div class="amenity-item">🖨️ Принтер рядом</div>
+                <div class="amenity-item">🛋️ Кресла-мешки</div>
+                <div class="amenity-item">📚 5000+ книг</div>
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Секция 3: Правила библиотеки -->
+        <section class="info-block">
+            <h2>Правила библиотеки</h2>
+            <ul style="font-size: 1.2rem;">
+                <li>✅ Книги выдаются на 14 дней. Продление онлайн.</li>
+                <li>✅ Штраф за просрочку - 10₽/день.</li>
+                <li>✅ В тихой комнате запрещены разговоры и еда.</li>
+                <li>✅ Можно заказывать книги из других библиотек.</li>
+                <li>✅ Электронные книги доступны в приложении.</li>
+                <li>✅ Запись в библиотеку - на ресепшене.</li>
+                <li>✅ Для студентов скидка 20% на печать.</li>
+            </ul>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- Секция 4: Отзывы читателей -->
+        <section class="testimonials">
+            <h2>Отзывы читателей</h2>
+            <div class="testimonial-card">
+                <p>"Лучшая библиотека! Огромный выбор, уютно, тихо. Сдал сессию на отлично благодаря учебникам."</p>
+                <span>- Дмитрий, 3 курс</span>
+            </div>
+            <div class="testimonial-card">
+                <p>"Тихая комната - спасение перед экзаменами. Кресла-мешки просто сказка! Читал там 'Мастера и Маргариту'."</p>
+                <span>- Алина, 2 курс</span>
+            </div>
+            <div class="testimonial-card">
+                <p>"Комиксы и манга - целая стена! Наконец-то можно почитать в оригинале. Наруто, Ван-Пис, Атака Титанов - всё есть!"</p>
+                <span>- Кирилл, 1 курс</span>
+            </div>
+            <div class="testimonial-card">
+                <p>"Учебники по программированию в открытом доступе. Clean Code прочитал за неделю, теперь пишу идеальный код!"</p>
+                <span>- Антон, 4 курс</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>🏠 Общага 2.0</h3>
+                <p>Твое пространство для жизни, учебы и тусовок. Мы создали место, где хочется жить и развиваться.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link">📱</a>
+                    <a href="#" class="social-link">💬</a>
+                    <a href="#" class="social-link">📷</a>
+                    <a href="#" class="social-link">🎵</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Навигация</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="rooms.html">Комнаты</a></li>
+                    <li><a href="amenities.html">Удобства</a></li>
+                    <li><a href="food.html">Еда</a></li>
+                    <li><a href="events.html">Ивенты</a></li>
+                    <li><a href="sports.html">Спорт</a></li>
+                    <li><a href="library.html">Библиотека</a></li>
+                    <li><a href="laundry.html">Прачечная</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <ul class="footer-contact">
+                    <li>📍 ул. Студенческая, 42</li>
+                    <li>📞 +7 (000) 000-00-00</li>
+                    <li>✉️ hello@dorm2.ru</li>
+                    <li>🕒 Ресепшен 24/7</li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Подписка</h4>
+                <p>Будь в курсе всех ивентов и новостей!</p>
+                <form class="subscribe-form">
+                    <input type="email" placeholder="Твой email" class="subscribe-input">
+                    <button type="submit" class="subscribe-btn">🚀</button>
+                </form>
+                <div class="footer-badges">
+                    <span class="badge">#лучшееобщежитие</span>
+                    <span class="badge">#студенты</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Общага 2.0 | Сделано с ❤️ для студентов</p>
+            <p class="footer-quote">"Дом там, где твои друзья"</p>
+        </div>
+    </footer>
+    
+    <a href="#" class="back-to-top" id="backToTop">↑</a>
+    
+    <script>
+        // Функциональность фильтрации книг по категориям
+        document.addEventListener('DOMContentLoaded', function() {
+            const categories = document.querySelectorAll('.category-pill');
+            const books = document.querySelectorAll('.book-card-image');
+            const booksCounter = document.getElementById('booksCounter');
+            const resetBtn = document.getElementById('resetFilter');
+            
+            let currentCategory = 'all';
+            
+            // Функция подсчета книг в категории
+            function countBooksInCategory(category) {
+                if (category === 'all') {
+                    return books.length;
+                }
+                let count = 0;
+                books.forEach(book => {
+                    if (book.getAttribute('data-category') === category) {
+                        count++;
+                    }
+                });
+                return count;
+            }
+            
+            // Функция обновления счетчика
+            function updateCounter(category) {
+                const count = countBooksInCategory(category);
+                if (category === 'all') {
+                    booksCounter.textContent = `Показано: ${count} из ${books.length} книг`;
+                } else {
+                    const categoryName = document.querySelector(`.category-pill[data-category="${category}"]`).textContent.split('(')[0];
+                    booksCounter.textContent = `${categoryName}: ${count} книг`;
+                }
+            }
+            
+            // Функция фильтрации книг
+            function filterBooks(category) {
+                let visibleCount = 0;
+                books.forEach(book => {
+                    const bookCategory = book.getAttribute('data-category');
+                    if (category === 'all' || bookCategory === category) {
+                        book.classList.remove('hidden');
+                        visibleCount++;
+                    } else {
+                        book.classList.add('hidden');
+                    }
+                });
+                updateCounter(category);
+                return visibleCount;
+            }
+            
+            // Обработчик клика на категорию
+            categories.forEach(category => {
+                category.addEventListener('click', function() {
+                    const categoryValue = this.getAttribute('data-category');
+                    
+                    // Обновляем активный класс
+                    categories.forEach(cat => cat.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Фильтруем книги
+                    currentCategory = categoryValue;
+                    filterBooks(currentCategory);
+                });
+            });
+            
+            // Кнопка сброса фильтра
+            if (resetBtn) {
+                resetBtn.addEventListener('click', function() {
+                    // Сбрасываем активную категорию на "Все"
+                    categories.forEach(cat => cat.classList.remove('active'));
+                    const allCategory = document.querySelector('.category-pill[data-category="all"]');
+                    if (allCategory) {
+                        allCategory.classList.add('active');
+                    }
+                    
+                    // Показываем все книги
+                    currentCategory = 'all';
+                    filterBooks('all');
+                });
+            }
+            
+            // Инициализация - показываем все книги
+            filterBooks('all');
+            
+            // Добавляем анимацию для книг
+            books.forEach(book => {
+                book.style.opacity = '0';
+                book.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    book.style.opacity = '1';
+                    book.style.transform = 'translateY(0)';
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>
